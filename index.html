@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethan Thomas Binu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0e0e0e;
+    color: #e0e0e0;
+    line-height: 1.6;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    padding: 20px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(14,14,14,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #222;
+    z-index: 100;
+  }
+  .nav-name { font-size: 0.95rem; font-weight: 600; color: #fff; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-size: 0.85rem; color: #666; transition: color 0.2s; text-decoration: none; }
+  .nav-links a:hover { color: #e0e0e0; }
+  .nav-links a.active { color: #fff; }
+
+  section { padding: 100px 40px; max-width: 700px; margin: 0 auto; }
+
+  #hero { padding-top: 180px; padding-bottom: 120px; }
+  #hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 600; letter-spacing: -0.03em; margin-bottom: 12px; color: #fff; }
+  #hero p.sub { font-size: 1.05rem; color: #999; margin-bottom: 8px; }
+  #hero p.desc { font-size: 0.92rem; color: #666; margin-bottom: 36px; max-width: 500px; }
+  .hero-links { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    padding: 10px 22px; border-radius: 6px; font-size: 0.85rem; font-weight: 500;
+    border: 1px solid #e0e0e0; color: #e0e0e0;
+    transition: all 0.2s; display: inline-block; text-decoration: none;
+  }
+  .btn:hover { background: #e0e0e0; color: #0e0e0e; }
+  .btn.outline { border-color: #333; color: #888; }
+  .btn.outline:hover { border-color: #e0e0e0; color: #e0e0e0; background: transparent; }
+
+  hr { border: none; border-top: 1px solid #1e1e1e; max-width: 700px; margin: 0 auto; }
+
+  .label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: #555; margin-bottom: 28px; display: block;
+  }
+
+  #about p { font-size: 0.95rem; color: #888; margin-bottom: 14px; }
+
+  .skills-list { display: flex; flex-direction: column; gap: 16px; }
+  .skill-row { display: flex; align-items: center; gap: 16px; }
+  .skill-name { font-size: 0.88rem; width: 100px; color: #bbb; flex-shrink: 0; }
+  .skill-track { flex: 1; height: 2px; background: #222; border-radius: 2px; overflow: hidden; }
+  .skill-fill { height: 100%; background: #e0e0e0; border-radius: 2px; width: 0; transition: width 1s ease; }
+  .skill-pct { display: none; }
+
+  .project { padding: 28px 0; border-bottom: 1px solid #1e1e1e; }
+  .project:last-child { border-bottom: none; }
+  .project-meta { font-size: 0.75rem; color: #555; margin-bottom: 8px; }
+  .project h3 { font-size: 1.05rem; font-weight: 600; color: #fff; margin-bottom: 8px; }
+  .project p { font-size: 0.88rem; color: #777; margin-bottom: 14px; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 0.72rem; padding: 3px 10px; border: 1px solid #2a2a2a; border-radius: 4px; color: #666; }
+
+  .contact-list { display: flex; flex-direction: column; gap: 16px; }
+  .contact-row { display: flex; gap: 16px; align-items: baseline; }
+  .contact-label { font-size: 0.75rem; color: #555; width: 64px; flex-shrink: 0; }
+  .contact-val { font-size: 0.9rem; color: #aaa; }
+  .contact-val a {
+    color: #aaa;
+    text-decoration: none;
+    border-bottom: 1px solid #2a2a2a;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .contact-val a:hover { color: #fff; border-color: #888; }
+
+  footer { text-align: center; padding: 40px; font-size: 0.78rem; color: #444; border-top: 1px solid #1e1e1e; }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s, transform 0.5s; }
+  .reveal.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 600px) {
+    nav { padding: 16px 20px; }
+    .nav-links { gap: 16px; }
+    section { padding: 80px 20px; }
+    #hero { padding-top: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Ethan Thomas Binu</span>
+  <div class="nav-links">
+    <a href="#about" onclick="goTo('about');return false;">About</a>
+    <a href="#skills" onclick="goTo('skills');return false;">Skills</a>
+    <a href="#projects" onclick="goTo('projects');return false;">Projects</a>
+    <a href="#contact" onclick="goTo('contact');return false;">Contact</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <h1>Ethan Thomas Binu</h1>
+  <p class="sub">Computer Science & Engineering Student</p>
+  <p class="desc">Aspiring software developer building things with code. Currently studying at Vimal Jyothi Engineering College, Chemperi.</p>
+  <div class="hero-links">
+    <a href="https://github.com/EthanThomasBinu" target="_blank" rel="noopener noreferrer" onclick="window.open('https://github.com/EthanThomasBinu','_blank');return false;" class="btn">View Projects</a>
+    <a href="#contact" onclick="goTo('contact');return false;" class="btn outline">Contact Me</a>
+  </div>
+</section>
+
+<hr>
+
+<section id="about" class="reveal">
+  <span class="label">About</span>
+  <p>I'm a passionate Computer Science student with a strong foundation in programming and web development. I enjoy building things that solve real problems.</p>
+  <p>I'm always looking to learn new technologies, take on challenges, and grow as a developer.</p>
+</section>
+
+<hr>
+
+<section id="skills" class="reveal">
+  <span class="label">Skills</span>
+  <div class="skills-list">
+    <div class="skill-row">
+      <span class="skill-name">C</span>
+      <div class="skill-track"><div class="skill-fill" data-w="75"></div></div>
+      <span class="skill-pct">75%</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Python</span>
+      <div class="skill-track"><div class="skill-fill" data-w="70"></div></div>
+      <span class="skill-pct">70%</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">HTML</span>
+      <div class="skill-track"><div class="skill-fill" data-w="80"></div></div>
+      <span class="skill-pct">80%</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">CSS</span>
+      <div class="skill-track"><div class="skill-fill" data-w="75"></div></div>
+      <span class="skill-pct">75%</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">JavaScript</span>
+      <div class="skill-track"><div class="skill-fill" data-w="55"></div></div>
+      <span class="skill-pct">55%</span>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<section id="projects" class="reveal">
+  <span class="label">Projects</span>
+
+  <div class="project">
+    <div class="project-meta">Web Application · 2024</div>
+    <h3>Smart Ride System</h3>
+    <p>A web-based ride management platform that allows users to book rides, view ride details, and manage their transportation. Deployed on Netlify.</p>
+    <div class="project-tags">
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+      <span class="tag">JavaScript</span>
+      <span class="tag">Netlify</span>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="project-meta">Embedded Systems · 2025</div>
+    <h3>Digital Ear — Sound Activated Alarm</h3>
+    <p>An Arduino-based system that detects sound levels, converts analog signals to digital values (0–1023), and triggers an LED and buzzer when a threshold is exceeded. Features adjustable sensitivity.</p>
+    <div class="project-tags">
+      <span class="tag">Arduino</span>
+      <span class="tag">C/C++</span>
+      <span class="tag">Electronics</span>
+      <span class="tag">Sensors</span>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<section id="contact" class="reveal">
+  <span class="label">Contact</span>
+  <div class="contact-list">
+    <div class="contact-row">
+      <span class="contact-label">Email</span>
+      <span class="contact-val">
+        <a href="mailto:ethanbinu2007@gmail.com">ethanbinu2007@gmail.com</a>
+      </span>
+    </div>
+    <div class="contact-row">
+      <span class="contact-label">Phone</span>
+      <span class="contact-val">
+        <a href="tel:+918075491789">+91 8075491789</a>
+      </span>
+    </div>
+    <div class="contact-row">
+      <span class="contact-label">LinkedIn</span>
+      <span class="contact-val">
+        <a href="https://www.linkedin.com/in/ethanbinu/" target="_blank" rel="noopener noreferrer" onclick="window.open('https://www.linkedin.com/in/ethanbinu/', '_blank'); return false;">linkedin.com/in/ethanbinu</a>
+      </span>
+    </div>
+    <div class="contact-row">
+      <span class="contact-label">GitHub</span>
+      <span class="contact-val">
+        <a href="https://github.com/EthanThomasBinu" target="_blank" rel="noopener noreferrer" onclick="window.open('https://github.com/EthanThomasBinu', '_blank'); return false;">github.com/EthanThomasBinu</a>
+      </span>
+    </div>
+    <div class="contact-row">
+      <span class="contact-label">College</span>
+      <span class="contact-val">Vimal Jyothi Engineering College, Chemperi</span>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 Ethan Thomas Binu</footer>
+
+<script>
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - 70;
+    // Try all methods
+    try { window.scrollTo({ top: top, behavior: 'smooth' }); } catch(e) {}
+    try { document.documentElement.scrollTop = top; } catch(e) {}
+    try { document.body.scrollTop = top; } catch(e) {}
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch(e) {}
+  }
+
+  // Reveal on scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Skill bars
+  const barObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.style.width = bar.dataset.w + '%';
+        });
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('#skills').forEach(el => barObs.observe(el));
+
+  // Active nav highlight
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const activeObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const link = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+
+  ['about','skills','projects','contact'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) activeObs.observe(el);
+  });
+</script>
+</body>
+</html>
